@@ -1,0 +1,35 @@
+--- App.jsx
++++ App.jsx
+@@ -197,6 +197,9 @@
+         <div className="page-heading">
+           <div>
+-            <p className="eyebrow">CITIZEN & FIELD REPORTING</p>
+-            <h1>Report a Hazard</h1>
+-            <p>Help GEOSENTRY understand what's happening on the ground in the NER.</p>
++            <p className="eyebrow">{translations[lang]?.citizenReports || "CITIZEN & FIELD REPORTING"}</p>
++            <h1>{translations[lang]?.reportHazard || "Report a Hazard"}</h1>
++            <p>Help GEOSENTRY understand what's happening on the ground in the NER.</p>
+           </div>
+         </div>
+-        <HazardReportForm />
++        <HazardReportForm lang={lang} />
+       </main>
+@@ -211,6 +214,20 @@
+   if (activePage === "analytics") {
++    // omitted
++  }
++
++  if (activePage === "weather") {
++    return (
++      <main className="page-content">
++        <div className="page-heading">
++          <div>
++            <p className="eyebrow">ENVIRONMENTAL INTELLIGENCE</p>
++            <h1>{translations[lang]?.weatherTitle || "Regional Weather Forecasts"}</h1>
++            <p>Live meteorological data for risk zones across the North Eastern Region.</p>
++          </div>
++        </div>
++        <WeatherDashboard lang={lang} />
++      </main>
++    );
++  }
